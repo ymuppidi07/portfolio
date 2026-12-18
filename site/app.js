@@ -1,7 +1,12 @@
+import { inject } from '@vercel/analytics';
+
 const body = document.body;
 const main = document.querySelector('#main');
 const header = document.querySelector('#site-header');
 const footer = document.querySelector('#site-footer');
+
+// Initialize Vercel Web Analytics
+inject();
 
 if (['127.0.0.1', 'localhost'].includes(window.location.hostname) && 'EventSource' in window) {
   const liveReload = new EventSource('/__live-reload');
